@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circle Clinic - Your Doctor is Here</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #4A90E2;
+            --dark-bg: #1a2332;
+            --light-blue: #E3F2FD;
+            --soft-blue: #B3E5FC;
+            --white: #FFFFFF;
+            --text-dark: #2C3E50;
+            --text-light: #6C757D;
+            --gradient-start: #2d3e50;
+            --gradient-end: #4a7c8f;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--light-blue);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: var(--white);
+            padding: 1.2rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .logo-circle {
+            width: 45px;
+            height: 45px;
+            background: linear-gradient(135deg, var(--primary-blue), #667eea);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.3rem;
+        }
+
+        .header-contact {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .btn-get-touch {
+            background: var(--text-dark);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 25px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-get-touch:hover {
+            background: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .icons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #ddd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--gradient-start) 0%, var(--gradient-end) 100%);
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-decoration {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 100px;
+            opacity: 0.3;
+        }
+
+        .wave-top {
+            position: absolute;
+            top: 20%;
+            right: 0;
+            width: 100%;
+            height: 80px;
+            opacity: 0.2;
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            color: white;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            color: rgba(255,255,255,0.8);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 3rem;
+            max-width: 500px;
+        }
+
+        .hero-features {
+            display: flex;
+            gap: 3rem;
+            color: rgba(255,255,255,0.7);
+            font-size: 0.95rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-image-container {
+            position: relative;
+        }
+
+        .hero-pill-image {
+            background: white;
+            border-radius: 150px;
+            padding: 2rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pill-inner {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            border-radius: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            position: relative;
+        }
+
+        .floating-icon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 15px rgba(74, 144, 226, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .icon-1 { top: 10%; left: 5%; animation-delay: 0s; }
+        .icon-2 { top: 50%; right: 0%; animation-delay: 1s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+
+        /* Locations Section */
+        .locations {
+            background: var(--light-blue);
+            padding: 5rem 3rem;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+        }
+
+        .locations-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .location-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .location-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .location-image {
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        .location-info {
+            padding: 1.5rem;
+        }
+
+        .location-name {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text-dark);
+        }
+
+        /* Search Section */
+        .search-section {
+            background: var(--dark-bg);
+            padding: 5rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wave-search {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            opacity: 0.2;
+        }
+
+        .search-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .search-content h2 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            color: white;
+            font-size: 1rem;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .conditions-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .tag {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .tag:hover {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+        }
+
+        /* Why Choose Section */
+        .why-choose {
+            padding: 5rem 3rem;
+            background: white;
+        }
+
+        .why-choose-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .why-choose h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 4rem;
+            color: var(--text-dark);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: var(--light-blue);
+            padding: 3rem;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--text-dark);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 3rem 3rem 1.5rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-blue);
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a:hover {
+            color: var(--primary-blue);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+            }
+
+            .locations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-text h1 {
+                font-size: 2.5rem;
+            }
+
+            .locations-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav {
+                padding: 0 1.5rem;
+            }
+
+            .header-contact {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <div class="logo-circle">⊕</div>
+                <span>Circle Clinic</span>
+            </div>
+            <div class="header-contact">
+                <div class="contact-info">
+                    <span>✉</span>
+                    <span>hello@circleclinic.com</span>
+                </div>
+                <div class="contact-info">
+                    <span>🌐</span>
+                    <span>circleclinic.com</span>
+                </div>
+            </div>
+            <div class="icons">
+                <div class="icon-btn">♡</div>
+                <div class="icon-btn">🔖</div>
+                <button class="btn-get-touch">Get in touch</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <svg class="wave-top" viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="rgba(255,255,255,0.1)" d="M0,50 Q360,0 720,50 T1440,50 L1440,100 L0,100 Z"/>
+        </svg>
+        
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Your doctor<br>is here</h1>
+                <p>Circle Clinic is a modern clinic for complex operations and emergency care in the center of Manhattan and in other states. We have been providing at-the-top-notch medical urgency services to New Yorkers since 2006.</p>
+                <div class="hero-features">
+                    <div class="feature-item">
+                        <span>🔘</span>
+                        <span>Online consultations</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>🔘</span>
+                        <span>New technologies</span>
+                    </div>
+                    <div class="feature-item">
+                        <span>🔘</span>
+                        <span>Health library</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image-container">
+                <div class="hero-pill-image">
+                    <div class="pill-inner">
+                        🏥
+                    </div>
+                    <div class="floating-icon icon-1">⊕</div>
+                    <div class="floating-icon icon-2">🩺</div>
+                </div>
+            </div>
+        </div>
+
+        <svg class="wave-decoration" viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="rgba(255,255,255,0.1)" d="M0,50 Q360,100 720,50 T1440,50 L1440,100 L0,100 Z"/>
+        </svg>
+    </section>
+
+    <!-- Locations Section -->
+    <section class="locations">
+        <div class="section-header">
+            <h2>Locations</h2>
+        </div>
+        <div class="locations-grid">
+            <div class="location-card">
+                <div class="location-image">🏢</div>
+                <div class="location-info">
+                    <div class="location-name">Mayo Clinic in Arizona</div>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-image">🏥</div>
+                <div class="location-info">
+                    <div class="location-name">Mayo Clinic in Washington</div>
+                </div>
+            </div>
+            <div class="location-card">
+                <div class="location-image">🌆</div>
+                <div class="location-info">
+                    <div class="location-name">Main branch in Ohio</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="search-content">
+            <h2>Search diseases & conditions</h2>
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Enter a disease or condition if you are looking to find a disease or condition">
+            </div>
+            <div class="conditions-tags">
+                <div class="tag">Glaucoma</div>
+                <div class="tag">Rectal cancer</div>
+                <div class="tag">Brain tumor</div>
+                <div class="tag">Heart valve disease</div>
+                <div class="tag">Breast cancer</div>
+                <div class="tag">Bone marrow transplant</div>
+            </div>
+        </div>
+
+        <svg class="wave-search" viewBox="0 0 1440 100" xmlns="http://www.w3.org/2000/svg">
+            <path fill="rgba(255,255,255,0.1)" d="M0,50 Q360,0 720,50 T1440,50 L1440,100 L0,100 Z"/>
+        </svg>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="why-choose">
+        <div class="why-choose-content">
+            <h2>Why choose Circle Clinic?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Successful treatment</h3>
+                    <p>We provide comprehensive medical care with advanced treatment methods and state-of-the-art technology to ensure the best outcomes for our patients.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Fast service</h3>
+                    <p>Our efficient systems and dedicated staff ensure quick consultation and treatment times, minimizing wait times while maintaining high-quality care.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Expert doctors</h3>
+                    <p>Our team consists of highly qualified specialists with years of experience in their respective fields, committed to providing personalized care.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Modern facilities</h3>
+                    <p>Equipped with cutting-edge medical equipment and comfortable amenities to provide the best possible healthcare environment.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Follow us</h3>
+                <a href="#">Facebook</a>
+                <a href="#">Instagram</a>
+                <a href="#">Twitter</a>
+                <a href="#">LinkedIn</a>
+            </div>
+            <div class="footer-section">
+                <h3>About us</h3>
+                <a href="#">Our Story</a>
+                <a href="#">Our Team</a>
+                <a href="#">Careers</a>
+                <a href="#">Press</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>📞 +1 (555) 123-4567</p>
+                <p>✉ hello@circleclinic.com</p>
+                <p>📍 Manhattan, New York</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Circle Clinic. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-input');
+        const tags = document.querySelectorAll('.tag');
+
+        tags.forEach(tag => {
+            tag.addEventListener('click', () => {
+                searchInput.value = tag.textContent;
+            });
+        });
+
+        // Button interactions
+        document.querySelector('.btn-get-touch').addEventListener('click', () => {
+            alert('Contact form would open here. Thank you for your interest in Circle Clinic!');
+        });
+
+        // Icon buttons
+        const iconBtns = document.querySelectorAll('.icon-btn');
+        iconBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                btn.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    btn.style.transform = 'scale(1)';
+                }, 150);
+            });
+        });
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '0';
+                    entry.target.style.transform = 'translateY(30px)';
+                    
+                    setTimeout(() => {
+                        entry.target.style.transition = 'all 0.8s ease-out';
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.location-card, .feature-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
